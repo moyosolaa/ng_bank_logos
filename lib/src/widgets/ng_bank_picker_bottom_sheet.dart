@@ -119,8 +119,8 @@ class _NgBankPickerBottomSheetState extends State<NgBankPickerBottomSheet> {
   @override
   void initState() {
     super.initState();
-    _loadBanks();
     _searchController.addListener(_onSearchChanged);
+    _loadBanks();
   }
 
   @override
@@ -131,9 +131,18 @@ class _NgBankPickerBottomSheetState extends State<NgBankPickerBottomSheet> {
 
   Future<void> _loadBanks() async {
     try {
-      List<NgBank> banks = widget.categoryFilter != null 
-          ? await NgBankLogos.instance.getBanksByCategory(widget.categoryFilter!)
-          : await NgBankLogos.instance.getAllBanks();
+      // Try to read synchronously from cache first for zero-latency loading
+      List<NgBank>? banks = NgBankLogos.instance.cachedBanks;
+      
+      if (banks == null) {
+        // Fallback to async loading if not initialized yet
+        banks = widget.categoryFilter != null 
+            ? await NgBankLogos.instance.getBanksByCategory(widget.categoryFilter!)
+            : await NgBankLogos.instance.getAllBanks();
+      } else if (widget.categoryFilter != null) {
+        // Synchronous filtering if we used cachedBanks
+        banks = banks.where((bank) => bank.category == widget.categoryFilter).toList();
+      }
           
       // Filter by allowed bank codes if specified
       if (widget.allowedBankCodes != null && widget.allowedBankCodes!.isNotEmpty) {
@@ -145,7 +154,7 @@ class _NgBankPickerBottomSheetState extends State<NgBankPickerBottomSheet> {
           
       if (mounted) {
         setState(() {
-          _allBanks = banks;
+          _allBanks = banks!;
           _filteredBanks = banks;
           _isLoading = false;
         });

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:ng_bank_logos/ng_bank_logos.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await NgBankLogos.instance.initialise();
   runApp(const MyApp());
 }
 
