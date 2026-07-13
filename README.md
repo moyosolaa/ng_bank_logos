@@ -6,6 +6,9 @@
 
 A Flutter package for fetching, caching, and displaying Nigerian bank logos and metadata. Built on top of the open-source [Nigerian Bank Logos](https://github.com/Nigerian-Bank-Logos/ng-bank-logos) repository, this package provides components and APIs to integrate bank selection into applications.
 
+[![Data Updated](https://img.shields.io/badge/Bank_Data_Last_Updated-2026--07--06-blue.svg)](https://github.com/Nigerian-Bank-Logos/ng-bank-logos)   by   [![Nigerian Bank Logos](https://img.shields.io/badge/Nigerian_Bank_Logos-Repo-blue.svg)](https://github.com/Nigerian-Bank-Logos/ng-bank-logos)
+
+
 ---
 
 ## Features
